@@ -1,0 +1,54 @@
+/* Estrutura geral da página */
+
+@use 'variaveis' as v;
+@use 'mixins' as m;
+
+header {
+    background-color: v.$cor-primaria;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+
+    h1 {
+        color: v.$cor-secundaria;
+        font-size: 1.5rem;
+    }
+}
+
+section {
+    padding: 5rem 10%;
+
+    &:nth-child(even) {
+        background-color: v.$cor-fundo-alt;
+    }
+}
+
+#home {
+    background-color: v.$cor-primaria;
+    color: v.$cor-secundaria;
+    @include m.flex-center(column);
+    text-align: center;
+    gap: v.$espacamento;
+
+    a {
+        @include m.botao;
+    }
+}
+
+footer {
+    background-color: v.$cor-primaria;
+    color: v.$cor-secundaria;
+    text-align: center;
+    padding: v.$espacamento;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+}

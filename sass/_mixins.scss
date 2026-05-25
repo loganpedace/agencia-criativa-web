@@ -1,0 +1,27 @@
+@use 'variaveis' as v;
+
+/* Mixin reutilizável: Flex-center */
+@mixin flex-center($direction: row) {
+    display: flex;
+    flex-direction: $direction;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mixin reutilizável: botão */
+
+@mixin botao($bg: v.$cor-destaque, $color: v.$cor-secundaria) {
+    background-color: $bg;
+    color: $color;
+    padding: 0.75rem 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.3s;
+
+    &:hover {
+        opacity: 0.85;
+    }
+}
